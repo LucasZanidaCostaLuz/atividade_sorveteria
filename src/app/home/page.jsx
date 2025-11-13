@@ -26,7 +26,7 @@ export default function Home() {
       {usuario ? (
         <div>
           <h1>Bem-vindo, {usuario.nome}</h1>
-          <Button onClick={() => router.replace('/sorvete')}>Lanches</Button>
+          <Button onClick={() => router.replace('/sorvete')}>Sorvetes</Button>
           <Button onClick={() => router.replace('/estoque')}>Estoque</Button>
           <Button danger onClick={sair}>
             Sair

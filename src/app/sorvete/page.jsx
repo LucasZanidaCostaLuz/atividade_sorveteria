@@ -6,15 +6,15 @@ import axios from 'axios';
 
 export default function sorvetes() {
   const router = useRouter();
-  const [sorvetes, setsorvetes] = useState([]);
+  const [sorvetes, setSorvetes] = useState([]);
   const [editandoId, setEditandoId] = useState(null);
-  const [filtroNome, setFiltroNome] = useState('');
+  const [filtroSabor, setFiltroSabor] = useState('');
   const [form] = Form.useForm();
   const [modal, contextHolder] = Modal.useModal();
 
   const carregarsorvetes = async () => {
     const { data } = await axios.get('/api/sorvete');
-    setsorvetes(data);
+    setSorvetes(data);
   };
 
   useEffect(() => {
@@ -50,7 +50,7 @@ export default function sorvetes() {
   };
 
   const colunas = [
-    { title: 'Nome', dataIndex: 'nome', key: 'nome' },
+    { title: 'Sabor', dataIndex: 'sabor', key: 'sabor' },
     { title: 'Estoque Mínimo', dataIndex: 'estoque_minimo', key: 'estoque_minimo' },
     {
       title: 'Ações',
@@ -67,7 +67,7 @@ export default function sorvetes() {
   ];
 
   const sorvetesFiltrados = sorvetes.filter((l) =>
-    l.nome.toLowerCase().includes(filtroNome.toLowerCase()),
+    l.sabor.toLowerCase().includes(filtroSabor.toLowerCase()),
   );
 
   return (
@@ -76,8 +76,8 @@ export default function sorvetes() {
       <Button onClick={() => router.replace('/home')}>Voltar Home</Button>
       <h1>sorvetes</h1>
       <Form form={form} layout="inline" onFinish={salvarsorvete}>
-        <Form.Item name="nome" rules={[{ required: true }]}>
-          <Input placeholder="Nome" />
+        <Form.Item name="sabor" rules={[{ required: true }]}>
+          <Input placeholder="Sabor" />
         </Form.Item>
         <Form.Item name="estoque_minimo" rules={[{ required: true }]}>
           <InputNumber placeholder="Estoque Mínimo" min={0} style={{ width: 150 }} />
@@ -90,8 +90,8 @@ export default function sorvetes() {
       </Form>
       <Input
         placeholder="Buscar sorvete"
-        value={filtroNome}
-        onChange={(e) => setFiltroNome(e.target.value)}
+        value={filtroSabor}
+        onChange={(e) => setFiltroSabor(e.target.value)}
         allowClear
       />
       <Table columns={colunas} dataSource={sorvetesFiltrados} rowKey="id" />
